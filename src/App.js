@@ -56,7 +56,7 @@ export default function App() {
 
       <Button onClick={handleShowAddFriend}>{showAddFriend ? "Close" : "Add friend"}</Button>
     </div>
-    {selectedFriend && <FormSplitBill selectedFriend={selectedFriend} onSplitBill = {handleSplitBill}></FormSplitBill>}
+    {selectedFriend && <FormSplitBill selectedFriend={selectedFriend} onSplitBill = {handleSplitBill} key={selectedFriend.id}></FormSplitBill>}
   </div>;
 };
 
@@ -83,7 +83,6 @@ function Friend({ friend, selectedFriend, onSelection }) {
     <Button onClick={() => onSelection(friend)}>{isSelected ? "Close" : "Select"}</Button>
 
   </li>
-
 }
 
 function FormAddFriend({onAddFriend}) {
